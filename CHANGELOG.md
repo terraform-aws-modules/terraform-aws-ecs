@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.8.0](https://github.com/terraform-aws-modules/terraform-aws-ecs/compare/v7.7.0...v7.8.0) (2026-12-05)
+
+### Features
+
+* Add capacity provider improvements ([#435](https://github.com/terraform-aws-modules/terraform-aws-ecs/issues/435)) ([7bf808c](https://github.com/terraform-aws-modules/terraform-aws-ecs/commit/7bf808cd82932e94992d265e9a96a490af5363cb))
+
 ## [7.7.0](https://github.com/terraform-aws-modules/terraform-aws-ecs/compare/v7.6.3...v7.7.0) (2026-11-23)
 
 ### Features
