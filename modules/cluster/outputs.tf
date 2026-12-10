@@ -46,7 +46,9 @@ output "cluster_capacity_providers" {
 
 output "capacity_providers" {
   description = "Map of autoscaling capacity providers created and their attributes"
-  value       = var.capacity_providers != null ? jsondecode(time_sleep.this[0].triggers["capacity_providers"]) : {}
+  # Select the string before decoding it. Decoded capacity providers can differ in type, such as
+  # `null` against `[]` for an unset set, and cannot be unified with `{}` into a map.
+  value = jsondecode(var.capacity_providers != null ? time_sleep.this[0].triggers["capacity_providers"] : "{}")
 }
 
 ################################################################################
