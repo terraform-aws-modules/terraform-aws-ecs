@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.9.0](https://github.com/terraform-aws-modules/terraform-aws-ecs/compare/v7.8.0...v7.9.0) (2026-12-11)
+
+### Features
+
+* Add support for PAUSE deployment lifecycle hooks ([#429](https://github.com/terraform-aws-modules/terraform-aws-ecs/issues/429)) ([cbfcd59](https://github.com/terraform-aws-modules/terraform-aws-ecs/commit/cbfcd596b3a4d761afd1f36a93bb253bdd67f1ae))
+
 ## [7.8.0](https://github.com/terraform-aws-modules/terraform-aws-ecs/compare/v7.7.0...v7.8.0) (2026-12-05)
 
 ### Features
