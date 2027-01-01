@@ -1427,7 +1427,7 @@ resource "aws_ecs_task_set" "this" {
     for_each = var.load_balancer != null ? var.load_balancer : {}
 
     content {
-      load_balancer_name = load_balancer.value.load_balancer_name
+      load_balancer_name = load_balancer.value.elb_name
       target_group_arn   = load_balancer.value.target_group_arn
       container_name     = load_balancer.value.container_name
       container_port     = load_balancer.value.container_port
@@ -1510,7 +1510,7 @@ resource "aws_ecs_task_set" "ignore_task_definition" {
     for_each = var.load_balancer != null ? var.load_balancer : {}
 
     content {
-      load_balancer_name = load_balancer.value.load_balancer_name
+      load_balancer_name = load_balancer.value.elb_name
       target_group_arn   = load_balancer.value.target_group_arn
       container_name     = load_balancer.value.container_name
       container_port     = load_balancer.value.container_port
@@ -1738,11 +1738,11 @@ resource "aws_appautoscaling_policy" "this" {
                   label      = metric_data_query.value.label
 
                   dynamic "metric_stat" {
-                    for_each = metric_data_query.value.metric_stat != null ? metric_data_query.value.metric_stat : []
+                    for_each = metric_data_query.value.metric_stat != null ? [metric_data_query.value.metric_stat] : []
 
                     content {
                       dynamic "metric" {
-                        for_each = metric_stat.value.metric
+                        for_each = [metric_stat.value.metric]
 
                         content {
                           dynamic "dimension" {
@@ -1783,11 +1783,11 @@ resource "aws_appautoscaling_policy" "this" {
                   label      = metric_data_query.value.label
 
                   dynamic "metric_stat" {
-                    for_each = metric_data_query.value.metric_stat != null ? metric_data_query.value.metric_stat : []
+                    for_each = metric_data_query.value.metric_stat != null ? [metric_data_query.value.metric_stat] : []
 
                     content {
                       dynamic "metric" {
-                        for_each = metric_stat.value.metric
+                        for_each = [metric_stat.value.metric]
 
                         content {
                           dynamic "dimension" {
